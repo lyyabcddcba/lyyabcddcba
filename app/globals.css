@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #d4d4d8 #f4f4f5; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #f4f4f5; }
+  ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+}
+
+@layer components {
+  /* ═══════════════════════════════════════════
+     StoryboardAI Light Design System
+     Primary: amber-500 (#f59e0b) · Accent: orange-500 (#f97316)
+     ═══════════════════════════════════════════ */
+
+  /* ── Surface Cards ──
+     Impeccable: border+shadow ghost-card is banned. Pick border-only.
+     Side-stripe (border-l-2 accent) is banned. Use full border + bg tint. ── */
+  .glass-panel {
+    @apply bg-white border border-zinc-200 rounded-xl
+           transition-all duration-300;
+  }
+  .glass-panel:hover {
+    @apply border-zinc-300;
+  }
+
+  .surface-card {
+    @apply bg-white border border-zinc-200 rounded-xl
+           transition-all duration-300;
+  }
+  .surface-card:hover {
+    @apply border-amber-200 bg-amber-50/20;
+  }
+  .surface-card-accent {
+    @apply surface-card border-amber-200 bg-amber-50/30;
+  }
+
+  /* ── Sidebar Section Card ── */
+  .sidebar-section {
+    @apply surface-card p-3.5 space-y-2.5 bg-zinc-50/80;
+  }
+  .sidebar-section-header {
+    @apply text-[10px] font-semibold uppercase tracking-[0.12em] flex items-center gap-2;
+  }
+
+  /* ── Inputs ── */
+  .input-dark {
+    @apply w-full px-3.5 py-2.5 bg-white border border-zinc-200 rounded-lg
+           text-sm text-zinc-900 placeholder:text-zinc-400 outline-none
+           transition-all duration-200;
+  }
+  .input-dark:focus {
+    @apply ring-2 ring-amber-500/20 border-amber-500/60 shadow-lg shadow-amber-500/5;
+  }
+  .input-dark-pink {
+    @apply input-dark;
+  }
+  .input-dark-pink:focus {
+    @apply ring-2 ring-amber-500/20 border-amber-500/60 shadow-lg shadow-amber-500/5;
+  }
+
+  /* ── Selects ── */
+  .select-dark {
+    @apply w-full px-3.5 py-2.5 bg-white border border-zinc-200 rounded-lg
+           text-sm text-zinc-900 outline-none cursor-pointer
+           transition-all duration-200 appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23a1a1aa'%3E%3Cpath d='m3 5 3 3 3-3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 2.5rem;
+  }
+  .select-dark:focus {
+    @apply ring-2 ring-amber-500/20 border-amber-500/60 shadow-lg shadow-amber-500/5;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-gradient-to-r from-amber-500 to-orange-500
+           hover:from-amber-400 hover:to-orange-400
+           text-white font-semibold rounded-xl
+           transition-all duration-300 active:scale-[0.97]
+           shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-generate {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5
+           bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500
+           hover:from-amber-400 hover:via-amber-300 hover:to-orange-400
+           text-white font-bold text-sm rounded-xl
+           transition-all duration-300 active:scale-[0.97]
+           shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/40
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-zinc-100 hover:bg-zinc-200
+           text-zinc-700 font-medium rounded-lg border border-zinc-200
+           transition-all duration-200 active:scale-[0.97] disabled:opacity-40
+           disabled:cursor-not-allowed hover:border-zinc-300 hover:shadow-sm;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-2 text-zinc-500 hover:text-zinc-700
+           hover:bg-zinc-100 rounded-lg transition-all duration-200 active:scale-[0.97];
+  }
+
+  /* ── Tags ── */
+  .tag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium rounded-full;
+  }
+  .tag-blue { @apply tag bg-blue-50 text-blue-600 border border-blue-200; }
+  .tag-pink { @apply tag bg-amber-50 text-amber-600 border border-amber-200; }
+  .tag-amber { @apply tag bg-amber-50 text-amber-600 border border-amber-200; }
+  .tag-cyan { @apply tag bg-cyan-50 text-cyan-600 border border-cyan-200; }
+  .tag-emerald { @apply tag bg-emerald-50 text-emerald-600 border border-emerald-200; }
+  .tag-indigo { @apply tag bg-indigo-50 text-indigo-600 border border-indigo-200; }
+
+  /* ── Skeleton loading ── */
+  .skeleton {
+    @apply bg-zinc-200 rounded-lg animate-pulse;
+  }
+  .skeleton-text {
+    @apply skeleton h-3 w-full;
+  }
+  .skeleton-card {
+    @apply skeleton h-40 w-full;
+  }
+
+  /* ── Shot Card (cinematic) ──
+     No side-stripe (Impeccable ban). Full border + bg tint for selection. ── */
+  .shot-card {
+    @apply surface-card cursor-pointer;
+  }
+  .shot-card:hover {
+    @apply border-amber-200 bg-amber-50/20;
+  }
+  .shot-card-active {
+    @apply shot-card border-amber-300 bg-amber-50/50;
+  }
+
+  /* ── Storyboard Empty State ── */
+  .storyboard-empty {
+    @apply border-2 border-dashed border-zinc-100 rounded-3xl p-12
+           text-center max-w-lg mx-auto mt-24
+           transition-all duration-500;
+  }
+  .storyboard-empty:hover {
+    @apply border-zinc-200 bg-zinc-50/50;
+  }
+
+  /* ── Sidebar Form Label ── */
+  .sidebar-label {
+    @apply text-xs font-bold text-zinc-500 mb-2 tracking-wider
+           flex items-center gap-1.5;
+  }
+
+  /* ── Music Card ── */
+  .music-card {
+    @apply bg-gradient-to-r from-amber-50 via-amber-50/50 to-orange-50
+           border border-amber-200 rounded-xl p-3.5
+           transition-all duration-300;
+  }
+  .music-card:hover {
+    @apply border-amber-300 shadow-md;
+  }
+}
+
+/* ── Ambient background ── */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 10%, rgba(251,191,36,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 80% 90%, rgba(249,115,22,0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 60% 40%, rgba(251,191,36,0.03) 0%, transparent 70%);
+  animation: ambient-drift 20s ease-in-out infinite alternate;
+}
+.ambient-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(251,191,36,0.02) 0%, transparent 50%);
+}
+
+@keyframes ambient-drift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-2%, -2%) rotate(5deg); }
+}
+
+/* ── Keyframe animations ── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in-scale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(251,191,36,0.1); }
+  50% { box-shadow: 0 0 30px rgba(251,191,36,0.2); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes border-glow {
+  0%, 100% { border-color: #f4f4f5; box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+  50% { border-color: #fcd34d; box-shadow: 0 0 24px 4px rgba(245,158,11,0.06); }
+}
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(0.95); }
+}
+
+.animate-fade-in { animation: fade-in 0.4s ease-out both; }
+.animate-fade-in-up { animation: fade-in-up 0.5s ease-out both; }
+.animate-fade-in-down { animation: fade-in-down 0.3s ease-out both; }
+.animate-fade-in-scale { animation: fade-in-scale 0.3s ease-out both; }
+.animate-slide-in-right { animation: slide-in-right 0.4s ease-out both; }
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(251,191,36,0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.animate-border-glow { animation: border-glow 4s ease-in-out infinite; }
+.animate-float-up { animation: float-up 0.6s ease-out both; }
+.animate-toast-in { animation: toast-in 0.3s ease-out both; }
+.animate-toast-out { animation: toast-out 0.2s ease-in both; }
+
+/* ── Staggered animation helpers ── */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.1s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.2s; }
+.delay-5 { animation-delay: 0.25s; }
+.delay-6 { animation-delay: 0.3s; }
+.delay-7 { animation-delay: 0.35s; }
+.delay-8 { animation-delay: 0.4s; }
+.delay-9 { animation-delay: 0.45s; }
+.delay-10 { animation-delay: 0.5s; }

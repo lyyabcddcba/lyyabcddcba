@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>封面工坊 · 小红书封面制作</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#f5f3ee;color:#2c2c2c;line-height:1.5;overflow-x:hidden;height:100vh;display:flex;flex-direction:column}
+:root{--bg:#f5f3ee;--text:#2c2c2c;--muted:#8a8a86;--light:#d9d5cd;--accent:#6b5e50;--warm:#c4b5a0;--border:#e0dbd2;--card:#fcfbf8;--hover:#4a3f36;--radius:10px}
+
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;border-bottom:1px solid var(--border);background:rgba(245,243,238,.95);backdrop-filter:blur(12px);flex-shrink:0;z-index:10}
+.app-header .logo{font-size:1.1rem;font-weight:600;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.app-header .logo svg{width:22px;height:22px}
+.app-header .logo span{font-weight:300;color:var(--muted);font-size:.85rem}
+.header-actions{display:flex;gap:10px;align-items:center}
+.btn-dl{padding:9px 22px;border-radius:100px;font-size:.82rem;font-weight:500;cursor:pointer;border:1px solid var(--text);background:var(--text);color:var(--bg);transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-dl:hover{background:var(--hover);transform:translateY(-1px)}
+.btn-dl svg{width:15px;height:15px}
+.btn-outline-sm{padding:9px 18px;border-radius:100px;font-size:.82rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-outline-sm:hover{border-color:var(--text)}
+
+.app-body{display:flex;flex:1;overflow:hidden}
+
+.sidebar{width:320px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;overflow-x:hidden;background:var(--card);padding:20px 20px 28px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--light);border-radius:4px}
+.section{margin-bottom:22px}
+.section-title{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.template-card{border-radius:var(--radius);border:1.5px solid var(--border);padding:10px;cursor:pointer;transition:all .2s;background:var(--card);text-align:center}
+.template-card:hover{border-color:var(--warm)}
+.template-card.active{border-color:var(--accent);background:#f8f5f0;box-shadow:0 0 0 1px var(--accent)}
+.template-card .preview{height:44px;border-radius:6px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.template-card .tname{font-size:.72rem;font-weight:500;color:var(--text)}
+.template-card .tdesc{font-size:.65rem;color:var(--muted);margin-top:1px}
+
+.tpl-minimal .preview{background:#f8f7f4;border:1px solid #e8e4dc}
+.tpl-minimal .preview::after{content:'——';color:#c4b5a0;font-size:.9rem}
+.tpl-gradient .preview{background:linear-gradient(135deg,#FF6B6B,#FFE66D)}
+.tpl-gradient .preview::after{content:'◍';color:#fff;font-size:1.2rem}
+.tpl-dark .preview{background:#1A1A2E}
+.tpl-dark .preview::after{content:'✦';color:#E8D5B7;font-size:1.1rem}
+.tpl-cute .preview{background:#FFF0F5}
+.tpl-cute .preview::after{content:'♥';color:#E8A0BF;font-size:1.2rem}
+.tpl-magazine .preview{background:#2D4059}
+.tpl-magazine .preview::after{content:'●';color:#F5A623;font-size:1.4rem}
+
+.tpl-cream .preview{background:linear-gradient(135deg,#FDF8F3,#F5E6D3)}
+.tpl-cream .preview::after{content:'☕';color:#D4A574;font-size:1.2rem}
+.tpl-japan .preview{background:linear-gradient(135deg,#F0F7F4,#D4E8E0)}
+.tpl-japan .preview::after{content:'🌿';color:#7BB5A3;font-size:1.2rem}
+.tpl-luxe .preview{background:linear-gradient(135deg,#1A3A3A,#2D5F5F)}
+.tpl-luxe .preview::after{content:'✦';color:#C9A96E;font-size:1.2rem}
+.tpl-forest .preview{background:linear-gradient(135deg,#F4F0E6,#D4CFB8)}
+.tpl-forest .preview::after{content:'🌱';color:#8B9A6B;font-size:1.2rem}
+.input-group{margin-bottom:10px}
+.input-group label{display:block;font-size:.78rem;font-weight:500;color:var(--muted);margin-bottom:4px}
+.input-group input,.input-group textarea{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--border);font-size:.88rem;font-family:inherit;background:var(--bg);color:var(--text);transition:border-color .2s;outline:none}
+.input-group input:focus,.input-group textarea:focus{border-color:var(--accent)}
+.input-group textarea{resize:vertical;min-height:50px}
+
+.color-row{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.color-row .picker-wrap{display:flex;align-items:center;gap:6px;flex:1}
+.color-row .picker-wrap label{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.color-row input[type="color"]{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);cursor:pointer;padding:1px;background:var(--card)}
+.color-row input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+.color-row input[type="color"]::-webkit-color-swatch{border:none;border-radius:4px}
+
+.toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer}
+.toggle-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.toggle-row label{font-size:.82rem;color:var(--text);cursor:pointer}
+
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.slider-row label{font-size:.78rem;color:var(--muted);min-width:48px}
+.slider-row input[type="range"]{flex:1;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--light);outline:none}
+.slider-row input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;border:none}
+.slider-row .val{font-size:.78rem;color:var(--muted);min-width:28px;text-align:right}
+
+.select-row select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);font-size:.82rem;font-family:inherit;background:var(--bg);color:var(--text);cursor:pointer;outline:none}
+.select-row select:focus{border-color:var(--accent)}
+
+.preview-area{flex:1;display:flex;align-items:center;justify-content:center;padding:28px;overflow:hidden;background:#edeae4;position:relative}
+.preview-frame{background:var(--card);border-radius:16px;padding:16px 16px 20px;box-shadow:0 8px 40px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;max-height:calc(100vh - 120px)}
+.preview-frame canvas{display:block;width:auto;height:calc(100vh - 200px);max-width:100%;border-radius:8px;border:1px solid #e8e4dc;background:#fff}
+.preview-info{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.72rem;color:var(--muted)}
+.preview-info .badge{padding:2px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--border);font-size:.68rem}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);opacity:0;background:var(--text);color:var(--bg);padding:10px 24px;border-radius:100px;font-size:.82rem;transition:all .35s;z-index:999;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:860px){
+  .app-body{flex-direction:column}
+  .sidebar{width:100%;max-height:50vh;border-right:none;border-bottom:1px solid var(--border)}
+  .preview-area{padding:16px}
+  .preview-frame canvas{height:auto;max-height:calc(100vh - 50vh - 120px);width:100%}
+  .template-grid{grid-template-columns:repeat(5,1fr)}
+}
+@media(max-width:500px){
+  .app-header{padding:0 14px;height:48px}
+  .app-header .logo span{display:none}
+  .sidebar{padding:14px;max-height:45vh}
+  .template-grid{grid-template-columns:repeat(3,1fr)}
+  .preview-area{padding:10px}
+  .preview-frame{padding:10px 10px 14px}
+  .btn-dl{padding:7px 14px;font-size:.75rem}
+}
+/* ========== 爆款钩子 ========== */
+.hook-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hook-btn{padding:10px 6px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--card);cursor:pointer;font-size:.72rem;font-weight:500;color:var(--text);transition:all .2s;text-align:center;font-family:inherit;line-height:1.3}
+.hook-btn:hover{border-color:var(--warm)}
+.hook-btn.active{border-color:#ff4444;background:#fff5f5;box-shadow:0 0 0 1px #ff4444;color:#cc0000}
+.hook-btn .hook-icon{display:block;font-size:1.1rem;margin-bottom:3px}
+.hook-tip{font-size:.68rem;color:var(--muted);margin-top:6px;padding:6px 10px;background:var(--bg);border-radius:6px;border:1px solid var(--border);line-height:1.4}
+.tilt-slider{display:flex;align-items:center;gap:10px}
+.tilt-slider label{font-size:.78rem;color:var(--muted);min-width:48px}
+.tilt-slider input[type="range"]{flex:1;-webkit-appearance:none;height:3px;border-radius:2px;background:var(--light);outline:none}
+.tilt-slider input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;border:none}
+.tilt-slider .val{font-size:.78rem;color:var(--muted);min-width:28px;text-align:right}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo">
+    <svg viewBox="0 0 22 22" fill="none"><rect x="1" y="1" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M7 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    封面工坊 <span>· 小红书 Cover Studio</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn-outline-sm" onclick="resetAll()">↻ 重置</button>
+    <button class="btn-dl" onclick="downloadCover()">
+      <svg viewBox="0 0 15 15" fill="none"><path d="M7.5 1v9M3.5 6l4 4 4-4M2 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      下载封面
+    </button>
+  </div>
+</header>
+
+<div class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="section">
+      <div class="section-title">📐 模板</div>
+      <div class="template-grid" id="templateGrid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">✏️ 文字</div>
+      <div class="input-group">
+        <label>主标题</label>
+        <input type="text" id="titleInput" placeholder="输入主标题文字…" value="一周好物推荐" oninput="updatePreview()">
+      </div>
+      <div class="input-group">
+        <label>副标题</label>
+        <input type="text" id="subtitleInput" placeholder="副标题（可选）" value="打工人必备的5件桌面好物" oninput="updatePreview()">
+      </div>
+      <div class="input-group">
+        <label>标签</label>
+        <input type="text" id="tagsInput" placeholder="用空格分隔多个标签" value="好物分享 桌面好物 提升幸福感" oninput="updatePreview()">
+      <div class="input-group tilt-slider" style="margin-top:2px">
+        <label>倾斜</label>
+        <input type="range" id="tiltRange" min="-12" max="12" value="0" oninput="updateTiltLabel();updatePreview()">
+        <span class="val" id="tiltLabel">0°</span>
+      </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🎨 颜色</div>
+      <div class="slider-row">
+        <label>字号</label>
+        <input type="range" id="fontSizeRange" min="48" max="130" value="82" oninput="updateFontSizeLabel();updatePreview()">
+        <span class="val" id="fontSizeLabel">82</span>
+      </div>
+      <div class="color-row">
+        <div class="picker-wrap">
+          <label>文字</label>
+          <input type="color" id="textColorInput" value="#2c2c2c" oninput="updatePreview()">
+        </div>
+        <div class="picker-wrap">
+          <label>底色</label>
+          <input type="color" id="bgColor1Input" value="#f8f7f4" oninput="updatePreview()">
+        </div>
+        <div class="picker-wrap" id="bgColor2Wrap">
+          <label>渐变色</label>
+          <input type="color" id="bgColor2Input" value="#FFE66D" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="toggle-row">
+        <input type="checkbox" id="gradientToggle" onchange="toggleGradient();updatePreview()">
+        <label for="gradientToggle">渐变背景</label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">✨ 装饰</div>
+      <div class="toggle-row">
+        <input type="checkbox" id="decoLineToggle" checked onchange="updatePreview()">
+        <label for="decoLineToggle">装饰线</label>
+      </div>
+      <div class="select-row" style="margin-top:4px">
+        <select id="emojiSelect" onchange="updatePreview()">
+          <option value="">无图标</option>
+          <option value="✨" selected>✨ 星光</option>
+          <option value="🔥">🔥 热门</option>
+          <option value="💡">💡 灵感</option>
+          <option value="❤️">❤️ 心动</option>
+          <option value="⭐">⭐ 推荐</option>
+          <option value="🎯">🎯 目标</option>
+          <option value="💎">💎 品质</option>
+          <option value="🌟">🌟 闪耀</option>
+          <option value="🌸">🌸 花</option>
+          <option value="🌿">🌿 自然</option>
+          <option value="🍽️">🍽️ 美食</option>
+          <option value="📚">📚 阅读</option>
+          <option value="💼">💼 职场</option>
+          <option value="🧘">🧘 生活</option>
+          <option value="🎨">🎨 艺术</option>
+        </select>
+      </div>
+    </div>
+
+
+    <!-- 爆款钩子 -->
+    <div class="section">
+      <div class="section-title">🔥 爆款钩子</div>
+      <div class="hook-grid" id="hookGrid">
+        <button class="hook-btn active" data-hook="none"><span class="hook-icon">☑️</span>无</button>
+        <button class="hook-btn" data-hook="clash"><span class="hook-icon">💥</span>争议压字</button>
+        <button class="hook-btn" data-hook="sticker"><span class="hook-icon">📎</span>低质贴纸</button>
+        <button class="hook-btn" data-hook="leak"><span class="hook-icon">🔴</span>机密曝光</button>
+        <button class="hook-btn" data-hook="broken"><span class="hook-icon">💔</span>文字断裂</button>
+      </div>
+      <div class="hook-tip" id="hookTip">选择钩子增加视觉冲突</div>
+    </div>
+  </aside>
+
+  <main class="preview-area" id="previewArea">
+    <div class="preview-frame">
+      <canvas id="coverCanvas" width="1080" height="1440"></canvas>
+      <div class="preview-info">
+        <span class="badge">1080 × 1440</span>
+        <span class="badge" id="templateNameBadge">极简留白</span>
+        <span>实时预览 · 双击下载</span>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TEMPLATES = [
+  { id:'minimal', name:'极简留白', desc:'干净利落', defaultBg1:'#F8F7F4', defaultBg2:'#F8F7F4', defaultText:'#2C2C2C', defaultAccent:'#C4B5A0' },
+  { id:'gradient', name:'渐变活力', desc:'吸睛亮眼', defaultBg1:'#FF6B6B', defaultBg2:'#FFE66D', defaultText:'#FFFFFF', defaultAccent:'rgba(255,255,255,0.5)' },
+  { id:'dark', name:'高级暗调', desc:'质感轻奢', defaultBg1:'#1A1A2E', defaultBg2:'#16213E', defaultText:'#E8D5B7', defaultAccent:'rgba(232,213,183,0.3)' },
+  { id:'cute', name:'清新可爱', desc:'温柔治愈', defaultBg1:'#FFF0F5', defaultBg2:'#FFF5E1', defaultText:'#5D4037', defaultAccent:'#E8A0BF' },
+  { id:'magazine', name:'杂志封面', desc:'编辑精选', defaultBg1:'#2D4059', defaultBg2:'#EA5455', defaultText:'#FFFFFF', defaultAccent:'#F5A623' },
+  { id:'cream', name:'奶油治愈', desc:'温暖软糯', defaultBg1:'#FDF8F3', defaultBg2:'#F5E6D3', defaultText:'#5D4037', defaultAccent:'#D4A574' },
+  { id:'japan', name:'日系清新', desc:'简约干净', defaultBg1:'#F0F7F4', defaultBg2:'#D4E8E0', defaultText:'#2C5F4E', defaultAccent:'#7BB5A3' },
+  { id:'luxe', name:'高级轻奢', desc:'墨绿鎏金', defaultBg1:'#1A3A3A', defaultBg2:'#2D5F5F', defaultText:'#E8D5B7', defaultAccent:'#C9A96E' },
+  { id:'forest', name:'田园森系', desc:'自然清新', defaultBg1:'#F4F0E6', defaultBg2:'#D4CFB8', defaultText:'#3D4A2C', defaultAccent:'#8B9A6B' },
+];
+
+let currentTemplateId = 'minimal';
+
+// ==================== 爆发钩子 ====================
+const HOOKS=[
+  {id:'none',name:'无',tip:'常规封面'},
+  {id:'clash',name:'争议压字',tip:'巨大反差色文字压屏，制造冲击'},
+  {id:'sticker',name:'低质贴纸',tip:'粗糙贴纸+实拍感，精致与真实碰撞'},
+  {id:'leak',name:'机密曝光',tip:'红圈批注+文档纹理，像内部泄露'},
+  {id:'broken',name:'文字断裂',tip:'标题从中间断开，留出呼吸感'},
+];
+let currentHookId='none';
+
+function initHooks(){
+  const g=document.getElementById('hookGrid');
+  HOOKS.forEach(h=>{
+    const b=document.createElement('button');
+    b.className='hook-btn'+(h.id==='none'?' active':'');
+    b.dataset.hookId=h.id;
+    const icons={none:'\u2611\ufe0f',clash:'\U0001f4a5',sticker:'\U0001f4ce',leak:'\U0001f534',broken:'\U0001f494'};
+    b.innerHTML='<span class="hook-icon">'+icons[h.id]+'</span>'+h.name;
+    b.addEventListener('click',()=>selectHook(h.id));
+    g.appendChild(b);
+  });
+}
+
+function selectHook(id){
+  currentHookId=id;
+  document.querySelectorAll('.hook-btn').forEach(b=>b.classList.toggle('active',b.dataset.hookId===id));
+  const h=HOOKS.find(x=>x.id===id);
+  document.getElementById('hookTip').textContent=h?h.tip:'';
+  updatePreview();
+}
+
+function updateTiltLabel(){
+  const v=document.getElementById('tiltRange').value;
+  document.getElementById('tiltLabel').textContent=v+'\u00b0';
+}
+
+function getTemplate(id){ return TEMPLATES.find(t=>t.id===id) }
+
+function initTemplates(){
+  const grid=document.getElementById('templateGrid');
+  TEMPLATES.forEach(t=>{
+    const card=document.createElement('div');
+    card.className=`template-card tpl-${t.id}${t.id===currentTemplateId?' active':''}`;
+    card.dataset.templateId=t.id;
+    card.innerHTML=`<div class="preview"></div><div class="tname">${t.name}</div><div class="tdesc">${t.desc}</div>`;
+    card.addEventListener('click',()=>selectTemplate(t.id));
+    grid.appendChild(card);
+  });
+}
+
+function selectTemplate(id){
+  currentTemplateId=id;
+  document.querySelectorAll('.template-card').forEach(c=>c.classList.toggle('active',c.dataset.templateId===id));
+  const t=getTemplate(id);
+  document.getElementById('bgColor1Input').value=t.defaultBg1;
+  document.getElementById('bgColor2Input').value=t.defaultBg2;
+  document.getElementById('textColorInput').value=t.defaultText;
+  const isGradient=t.defaultBg1!==t.defaultBg2;
+  document.getElementById('gradientToggle').checked=isGradient;
+  toggleGradient();
+  document.getElementById('templateNameBadge').textContent=t.name;
+  updatePreview();
+}
+
+function toggleGradient(){
+  const show=document.getElementById('gradientToggle').checked;
+  document.getElementById('bgColor2Wrap').style.display=show?'flex':'none';
+}
+function updateFontSizeLabel(){
+  document.getElementById('fontSizeLabel').textContent=document.getElementById('fontSizeRange').value;
+}
+
+function wrapText(ctx,text,maxWidth){
+  if(!text)return[];
+  const lines=[],chars=[...text]; let cur='';
+  for(const ch of chars){
+    const test=cur+ch;
+    if(ctx.measureText(test).width>maxWidth&&cur){lines.push(cur);cur=ch}
+    else cur=test;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+
+function dRRC(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+
+function renderCover(){
+  const canvas=document.getElementById('coverCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=1080,H=1440;
+  const t=getTemplate(currentTemplateId);
+  const title=document.getElementById('titleInput').value||'标题';
+  const subtitle=document.getElementById('subtitleInput').value||'';
+  const tags=document.getElementById('tagsInput').value||'';
+  const fontSize=parseInt(document.getElementById('fontSizeRange').value);
+  const textColor=document.getElementById('textColorInput').value;
+  const bgColor1=document.getElementById('bgColor1Input').value;
+  const bgColor2=document.getElementById('bgColor2Input').value;
+  const useGradient=document.getElementById('gradientToggle').checked;
+  const showLine=document.getElementById('decoLineToggle').checked;
+  const emoji=document.getElementById('emojiSelect').value;
+
+  // Background
+  if(useGradient){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,bgColor1);g.addColorStop(1,bgColor2);ctx.fillStyle=g}
+  else ctx.fillStyle=bgColor1;
+  ctx.fillRect(0,0,W,H);
+
+  // Template decorations
+  switch(t.id){
+    case'minimal':
+      ctx.fillStyle=t.defaultAccent;ctx.globalAlpha=.08;
+      ctx.beginPath();ctx.arc(80,80,200,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(W-80,H-80,180,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+      break;
+    case'gradient':{
+      [[120,200,30],[W-150,180,20],[200,H-160,25],[W-100,H-200,35],[W/2,90,15],[W/2+150,H-120,18]].forEach(([x,y,r])=>{
+        ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      });
+      ctx.fillStyle='rgba(255,255,255,.05)';ctx.beginPath();ctx.arc(W/2,H/2,350,0,Math.PI*2);ctx.fill();
+      break;
+    }
+    case'dark':
+      ctx.strokeStyle='rgba(232,213,183,.08)';ctx.lineWidth=2;ctx.strokeRect(40,40,W-80,H-80);
+      ctx.strokeStyle='rgba(232,213,183,.04)';ctx.lineWidth=1;ctx.strokeRect(56,56,W-112,H-112);
+      [[60,60],[W-60,60],[60,H-60],[W-60,H-60]].forEach(([x,y])=>{
+        ctx.fillStyle='rgba(232,213,183,.15)';ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillRect(-6,-6,12,12);ctx.restore();
+      });
+      break;
+    case'cute':{
+      [[120,180],[W-100,250],[W/2-80,H-180],[W/2+100,H-220],[80,H-120],[W-60,550]].forEach(([x,y])=>{
+        ctx.fillStyle='rgba(232,160,191,.12)';ctx.font='28px sans-serif';ctx.fillText(['♥','○','☆','♡'][Math.floor(Math.random()*4)],x,y);
+      });
+      ctx.fillStyle='rgba(232,160,191,.06)';ctx.beginPath();ctx.moveTo(0,H-60);
+      for(let x=0;x<=W;x+=20)ctx.lineTo(x,H-60+Math.sin(x*.02)*20);
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+      break;
+    }
+    case'magazine':
+      ctx.fillStyle='rgba(234,84,85,.15)';ctx.beginPath();ctx.arc(W-100,H-200,280,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(245,166,35,.08)';ctx.beginPath();ctx.arc(180,H-100,180,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(245,166,35,.1)';ctx.fillRect(0,0,W,6);
+      ctx.fillStyle='rgba(245,166,35,.08)';ctx.fillRect(0,H-6,W,6);
+      break;
+    case'cream':
+      ctx.fillStyle='rgba(212,165,116,.08)';ctx.beginPath();ctx.arc(W/2,H,500,Math.PI,0);ctx.fill();
+      ctx.fillStyle='rgba(212,165,116,.06)';
+      [[80,80,40],[W-80,H-120,30],[W-120,120,25],[120,H-80,35]].forEach(([x,y,r]) => {
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(212,165,116,.04)';
+      });
+      break;
+    case'japan':{
+      ctx.fillStyle='rgba(123,181,163,.08)';ctx.fillRect(0,0,W,3);ctx.fillRect(0,H-3,W,3);
+      ctx.fillStyle='rgba(123,181,163,.05)';
+      const jpX=[80,W/2,W-80];jpX.forEach(x => {
+        ctx.beginPath();ctx.moveTo(x,200);ctx.lineTo(x-20,180);ctx.lineTo(x+20,180);ctx.closePath();ctx.fill();
+      });
+      break;
+    }
+
+  // ====== 爆发钩子渲染 ======
+  const tilt=parseInt(document.getElementById('tiltRange').value)||0;
+
+  switch(currentHookId){
+    case'clash':{
+      ctx.save();
+      const ct=title.substring(0,Math.min(2,title.length));
+      ctx.translate(W/2,H/2);
+      ctx.rotate(-0.08);
+      ctx.font=`bold 260px "PingFang SC","Helvetica Neue",Arial,sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=20;ctx.shadowOffsetY=5;
+      ctx.fillStyle='#FF0066';ctx.globalAlpha=.85;ctx.fillText(ct,0,0);
+      ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.globalAlpha=1;
+      ctx.restore();
+      ctx.fillStyle='#00FFCC';ctx.globalAlpha=.25;ctx.fillRect(0,H/2-2,W,4);ctx.globalAlpha=1;
+      break;
+    }
+    case'sticker':{
+      ctx.save();
+      ctx.translate(W-130,120);ctx.rotate(.1);
+      ctx.shadowColor='rgba(0,0,0,.2)';ctx.shadowBlur=15;ctx.shadowOffsetY=4;
+      ctx.fillStyle='#F5F0EB';dRRC(ctx,-60,-70,120,140,5);ctx.fill();
+      ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      ctx.fillStyle='#D4CFC8';dRRC(ctx,-48,-58,96,84,3);ctx.fill();
+      for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-30+i*12,-25);ctx.lineTo(-20+i*15,-5);ctx.stroke()}
+      ctx.fillStyle='#8A8A86';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('\U0001f4f8\U0001f44d',0,50);
+      ctx.restore();
+      break;
+    }
+    case'leak':{
+      ctx.save();
+      ctx.strokeStyle='#FF0000';ctx.lineWidth=5;ctx.setLineDash([8,8]);
+      ctx.beginPath();ctx.arc(W-160,200,60,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(255,0,0,.3)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(W-220,200);ctx.lineTo(W-100,200);ctx.stroke();
+      ctx.fillStyle='#FF0000';ctx.font='bold 22px sans-serif';ctx.fillText('\u26a0\ufe0f\U0001f525',W-140,130);
+      ctx.restore();
+      break;
+    }
+    case'broken':
+      // broken text handled in title section
+      break;
+  }
+
+  // Apply tilt to title rendering
+  if(tilt!==0){
+    ctx.save();
+    ctx.translate(W/2,0);
+    ctx.rotate(tilt*Math.PI/180);
+    ctx.translate(-W/2,0);
+  }
+    case'luxe':
+      ctx.strokeStyle='rgba(201,169,110,.15)';ctx.lineWidth=2;
+      ctx.strokeRect(30,30,W-60,H-60);
+      ctx.fillStyle='rgba(201,169,110,.06)';
+      [[0,0,120],[W,0,100],[W,H,140],[0,H,110]].forEach(([x,y,r]) => {
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      });
+      break;
+    case'forest':
+      ctx.fillStyle='rgba(139,154,107,.07)';
+      for(let i=0;i<12;i++){
+        const ax=Math.random()*W,ay=Math.random()*H,as=10+Math.random()*25;
+        ctx.font=as+'px sans-serif';
+        ctx.fillText(['🌿','🍃','🌸','🌱'][i%4],ax,ay);
+      };
+      ctx.fillStyle='rgba(139,154,107,.04)';ctx.beginPath();ctx.moveTo(0,H-40);
+      for(let x=0;x<=W;x+=30)ctx.lineTo(x,H-40+Math.sin(x*.012)*15);
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+      break;
+  }
+
+  // Title
+  const titleMaxWidth=W*.75;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font=`bold ${fontSize}px "PingFang SC","Helvetica Neue",Arial,sans-serif`;
+  const titleLines=wrapText(ctx,title,titleMaxWidth);
+  const lh=fontSize*1.35;
+  const ttH=currentHookId==='broken'&&titleLines.length>0?titleLines.length*lh+fontSize*0.8:titleLines.length*lh;
+  let titleY;
+  switch(t.id){
+    case'dark':titleY=H*.38;break;
+    case'magazine':titleY=H*.32;break;
+    case'cream':titleY=H*.42;break;
+    case'japan':titleY=H*.40;break;
+    case'luxe':titleY=H*.35;break;
+    case'forest':titleY=H*.40;break;
+    case'cute':case'gradient':titleY=H*.42;break;
+    default:titleY=H*.40;
+  }
+
+  if(emoji){
+    ctx.font=`${fontSize*.5}px sans-serif`;
+    ctx.fillStyle=textColor;ctx.globalAlpha=.7;
+    ctx.fillText(emoji,W/2,titleY-ttH/2-fontSize*.7);ctx.globalAlpha=1;
+  }
+
+  ctx.font=`bold ${fontSize}px "PingFang SC","Helvetica Neue",Arial,sans-serif`;
+  if(t.id==='gradient'||t.id==='dark'||t.id==='magazine'){
+    ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=12;ctx.shadowOffsetY=3;
+  }
+  ctx.fillStyle=textColor;
+  const startY=titleY-ttH/2;
+  titleLines.forEach((line,i)=>ctx.fillText(line,W/2,startY+lh*i+lh/2));
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+
+  // Decorative line
+  if(showLine){
+    const lineY=titleY+ttH/2+fontSize*.5,lineW=Math.min(160,W*.2);
+    ctx.strokeStyle=t.id==='gradient'?'rgba(255,255,255,.4)':t.id==='dark'?'rgba(232,213,183,.4)':t.id==='cute'?'rgba(232,160,191,.4)':t.id==='magazine'?'rgba(245,166,35,.4)':t.defaultAccent;
+    ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-lineW/2,lineY);ctx.lineTo(W/2+lineW/2,lineY);ctx.stroke();
+    ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(W/2,lineY,3,0,Math.PI*2);ctx.fill();
+  }
+
+  // Subtitle
+  if(subtitle){
+    const subSize=Math.max(28,fontSize*.36);
+    ctx.font=`${subSize}px "PingFang SC","Helvetica Neue",Arial,sans-serif`;
+    const subLines=wrapText(ctx,subtitle,titleMaxWidth*.9);
+    const subLH=subSize*1.4;
+    let subY=showLine?titleY+ttH/2+fontSize*.5+subSize*1.2:titleY+ttH/2+fontSize*.4;
+    ctx.fillStyle=t.id==='gradient'?'rgba(255,255,255,.8)':t.id==='dark'?'rgba(232,213,183,.7)':t.defaultAccent;
+    subLines.forEach((line,i)=>ctx.fillText(line,W/2,subY+subLH*i+subLH/2));
+  }
+
+  // Tags
+  if(tags){
+    const items=tags.split(/[\s,，]+/).filter(t=>t);
+    if(items.length){
+      const tagSize=26;ctx.font=`${tagSize}px "PingFang SC","Helvetica Neue",Arial,sans-serif`;
+      const tagColor=t.id==='gradient'?'rgba(255,255,255,.5)':t.id==='dark'?'rgba(232,213,183,.5)':t.defaultAccent;
+      ctx.fillStyle=tagColor;
+      const gap=18,pad=14,rad=20;
+      let totalW=items.reduce((s,tag)=>s+ctx.measureText(tag).width+pad*2+gap,0)-gap;
+      let tagX=W/2-totalW/2;
+      items.forEach(tag=>{
+        const tw=ctx.measureText(tag).width+pad*2;
+        ctx.fillStyle=t.id==='gradient'?'rgba(255,255,255,.08)':t.id==='dark'?'rgba(232,213,183,.08)':'rgba(0,0,0,.04)';
+        dRRC(ctx,tagX,H-120-tagSize/2-6,tw,tagSize+12,rad);ctx.fill();
+        ctx.fillStyle=tagColor;ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(tag,tagX+tw/2,H-120);tagX+=tw+gap;
+      });
+    }
+  }
+}
+
+function updatePreview(){renderCover()}
+
+function downloadCover(){
+  document.getElementById('coverCanvas').toBlob(blob=>{
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download=`封面_${document.getElementById('titleInput').value||'封面'}_${Date.now()}.png`;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+    showToast('✅ 封面已下载！');
+  },'image/png');
+}
+
+function resetAll(){
+  document.getElementById('titleInput').value='一周好物推荐';
+  document.getElementById('subtitleInput').value='打工人必备的5件桌面好物';
+  document.getElementById('tagsInput').value='好物分享 桌面好物 提升幸福感';
+  document.getElementById('fontSizeRange').value=82;updateFontSizeLabel();
+  document.getElementById('decoLineToggle').checked=true;document.getElementById('emojiSelect').value='✨';
+  selectTemplate('minimal');updatePreview();showToast('↻ 已重置');
+}
+
+function showToast(msg){
+  const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();downloadCover()}});
+document.getElementById('coverCanvas').addEventListener('dblclick',downloadCover);
+
+initTemplates();selectTemplate('minimal');updatePreview();
+</script>
+</body>
+</html>
